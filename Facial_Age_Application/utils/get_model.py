@@ -6,10 +6,12 @@ from torch.optim.lr_scheduler import ReduceLROnPlateau
 from tqdm import tqdm
 import matplotlib.pyplot as plt
 import torch.distributions as TD
-from utils.get_stat import get_distance_matrix, find_loss_l
 import numpy as np
 import random
 import os
+
+from utils.get_stat import get_distance_matrix, find_loss_l
+from utils.data_process import save_images_from_tensor
 
 def setup_seed(seed):
     torch.manual_seed(seed)
@@ -160,7 +162,7 @@ def get_y_model(image_train_tensor, image_test_tensor, age_train_tensor, age_tes
             plt.ylabel('Loss')
             plt.title('Training and Validation Loss vs Epochs')
             plt.legend()
-            plt.savefig('Facial_Age_Application/loss_vs_epoch.png')
+            plt.savefig(f'Facial_Age_Application/{partition}/loss_vs_epoch.png')
             plt.close()  # Close the figure
 
             # Print the loss and learning rate every 5 epochs
@@ -521,7 +523,7 @@ def get_test_loss_train_x(z_train, z_test, x_train, x_test, param, regions=None,
             plt.ylabel('Loss')
             plt.title('Training and Validation Loss vs Epochs')
             plt.legend()
-            plt.savefig('Facial_Age_Application/loss_vs_epoch.png')
+            plt.savefig(f'Facial_Age_Application/{partition}/loss_vs_epoch.png')
             plt.close()  # Close the figure
 
             if (epoch + 1) % 5 == 0:
@@ -569,9 +571,9 @@ def get_test_loss_train_x(z_train, z_test, x_train, x_test, param, regions=None,
                     z_demo_temp = model.get_full_image(z_demo.to(device), Noise_fake.to(device))
 
 
-                # save_images_from_tensor(z_demo_temp.cpu().detach(), './Facial_Age_Application/generated_image.jpg')
-                # save_images_from_tensor(x_demo.cpu().detach(), './Facial_Age_Application/original_image.jpg')
-                # save_images_from_tensor(z_demo.cpu().detach(), './Facial_Age_Application/covered_image.jpg')
+                save_images_from_tensor(z_demo_temp.cpu().detach(), f'./Facial_Age_Application/{partition}/generated_image.jpg')
+                save_images_from_tensor(x_demo.cpu().detach(), f'./Facial_Age_Application/{partition}/original_image.jpg')
+                save_images_from_tensor(z_demo.cpu().detach(), f'./Facial_Age_Application/{partition}/covered_image.jpg')
 
         # Load the best model after training is complete
         model.load_state_dict(torch.load(f'Facial_Age_Application/{partition}/best_x_model_{prefix}.pth', weights_only=False))

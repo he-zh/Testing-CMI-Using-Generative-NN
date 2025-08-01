@@ -50,7 +50,8 @@ def main():
     parser.add_argument(
         '--file_path',
         type=str,
-        default  = 'Facial_Age_Application/DATA_CSV/utk_face_cropped_Sample_01.csv' # ..._Sample_01.csv to ..._Sample_10.csv
+        default  = 'Facial_Age_Application/DATA_CSV/utk_face_cropped_Sample_01.csv', # ..._Sample_01.csv to ..._Sample_10.csv
+        help= "Path to the CSV file containing the dataset information"
     )
 
     args = parser.parse_args()
@@ -602,3 +603,7 @@ def main():
     p_val_1, p_val_2 = np.mean( stat_list[1] < boot_stat_list[1, :] ), np.mean( stat_list[0] < boot_stat_list[0, :] )
     print(p_val_1)
     print(p_val_2)
+
+
+if __name__ == "__main__":
+    main()
